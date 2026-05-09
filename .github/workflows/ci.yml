@@ -13,3 +13,5 @@ jobs:
       - run: docker pull docker:20.10.12
       - run: docker tag docker:20.10.12 docker:latest
       - run: make check
+        env:
+          DOCKER_BUILDKIT: "0"
