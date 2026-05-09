@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker pull python:3
+      - run: docker pull docker:20.10.12
+      - run: docker tag docker:20.10.12 docker:latest
+      - run: make check
+        env:
+          DOCKER_BUILDKIT: "0"
